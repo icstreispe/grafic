@@ -1,6 +1,6 @@
 {
   "bazaUrlTexturi": "https://solarsystemscope.com",
-  "numarSteleCaleaLactee": 650,
+  "numarSteleCaleaLactee": 1200,
   "corpuri": [
     {
       "nume": "Soare",
@@ -8,6 +8,7 @@
       "tip": "STEA_CENTRALA",
       "raza": 28,
       "vitezaRotatieAxa": 0.008,
+      "inclinatieAxaGrade": 7.25,
       "distantaReala": "0 UA (Centru)",
       "perioadaOrbitala": "230 mil. ani (galactic)",
       "culoare": "#FFFF00",
@@ -27,6 +28,7 @@
       "nodAscendentGrade": 48.331,
       "argPeriheliuGrade": 29.124,
       "longMedieJ2000Grade": 252.251,
+      "inclinatieAxaGrade": 0.03,
       "distantaReala": "0.39 UA (57.9 mil. km)",
       "perioadaOrbitala": "88 zile",
       "culoare": "#A5A09B",
@@ -46,6 +48,7 @@
       "nodAscendentGrade": 76.680,
       "argPeriheliuGrade": 54.884,
       "longMedieJ2000Grade": 181.979,
+      "inclinatieAxaGrade": 177.36,
       "distantaReala": "0.72 UA (108.2 mil. km)",
       "perioadaOrbitala": "225 zile",
       "culoare": "#F5BE5F",
@@ -66,6 +69,7 @@
       "nodAscendentGrade": -11.260,
       "argPeriheliuGrade": 114.207,
       "longMedieJ2000Grade": 100.464,
+      "inclinatieAxaGrade": 23.44,
       "distantaReala": "1.00 UA (149.6 mil. km)",
       "perioadaOrbitala": "365.25 zile",
       "culoare": "#4187EB",
@@ -86,6 +90,7 @@
       "nodAscendentGrade": 49.558,
       "argPeriheliuGrade": 286.502,
       "longMedieJ2000Grade": 355.453,
+      "inclinatieAxaGrade": 25.19,
       "distantaReala": "1.52 UA (227.9 mil. km)",
       "perioadaOrbitala": "687 zile",
       "culoare": "#CD4B32",
@@ -106,9 +111,11 @@
       "nodAscendentGrade": 80.305,
       "argPeriheliuGrade": 73.597,
       "longMedieJ2000Grade": 95.989,
+      "inclinatieAxaGrade": 4.0,
       "distantaReala": "2.77 UA (414 mil. km)",
       "perioadaOrbitala": "4.6 ani",
-      "culoare": "#A5A09B"
+      "culoare": "#A5A09B",
+      "fisierTextura": "ceres.jpg"
     },
     {
       "nume": "Jupiter",
@@ -123,6 +130,7 @@
       "nodAscendentGrade": 100.464,
       "argPeriheliuGrade": 273.867,
       "longMedieJ2000Grade": 34.404,
+      "inclinatieAxaGrade": 3.13,
       "distantaReala": "5.20 UA (778.5 mil. km)",
       "perioadaOrbitala": "11.86 ani",
       "culoare": "#E09E5C",
@@ -143,6 +151,7 @@
       "nodAscendentGrade": 113.665,
       "argPeriheliuGrade": 339.392,
       "longMedieJ2000Grade": 49.944,
+      "inclinatieAxaGrade": 26.73,
       "distantaReala": "9.58 UA (1.43 mld. km)",
       "perioadaOrbitala": "29.45 ani",
       "culoare": "#E8C684",
@@ -150,7 +159,7 @@
       "fisierTextura": "saturn.jpg",
       "urlTextura": "2k_saturn.jpg",
       "inele": {
-        "inclinatieAxaGrade": 26.7,
+        "inclinatieAxaGrade": 26.73,
         "factorInt": 1.35,
         "factorExt": 2.35,
         "culoare": "#E1C896AF"
@@ -169,6 +178,7 @@
       "nodAscendentGrade": 74.006,
       "argPeriheliuGrade": 96.998,
       "longMedieJ2000Grade": 313.232,
+      "inclinatieAxaGrade": 97.77,
       "distantaReala": "19.20 UA (2.87 mld. km)",
       "perioadaOrbitala": "84 ani",
       "culoare": "#73CDE1",
@@ -176,7 +186,7 @@
       "fisierTextura": "uranus.jpg",
       "urlTextura": "2k_uranus.jpg",
       "inele": {
-        "inclinatieAxaGrade": 97.8,
+        "inclinatieAxaGrade": 97.77,
         "factorInt": 1.55,
         "factorExt": 1.85,
         "culoare": "#A0D7EB6E"
@@ -195,11 +205,12 @@
       "nodAscendentGrade": 131.784,
       "argPeriheliuGrade": 272.846,
       "longMedieJ2000Grade": 304.880,
+      "inclinatieAxaGrade": 28.32,
       "distantaReala": "30.05 UA (4.50 mld. km)",
       "perioadaOrbitala": "164.8 ani",
       "culoare": "#3769EB",
       "culoareAtmosfera": "#5F9BFF",
-      "fisierTextura": "neptun.jpg",
+      "fisierTextura": "neptune.jpg",
       "urlTextura": "2k_neptune.jpg"
     },
     {
@@ -215,9 +226,11 @@
       "nodAscendentGrade": 110.299,
       "argPeriheliuGrade": 113.834,
       "longMedieJ2000Grade": 238.928,
+      "inclinatieAxaGrade": 122.53,
       "distantaReala": "39.48 UA (5.91 mld. km)",
       "perioadaOrbitala": "248 ani",
-      "culoare": "#C3AF9B"
+      "culoare": "#C3AF9B",
+      "fisierTextura": "pluto.jpg"
     },
     {
       "nume": "Eris",
@@ -232,9 +245,11 @@
       "nodAscendentGrade": 35.951,
       "argPeriheliuGrade": 151.639,
       "longMedieJ2000Grade": 205.989,
+      "inclinatieAxaGrade": 78.0,
       "distantaReala": "67.78 UA (10.1 mld. km)",
       "perioadaOrbitala": "558 ani",
-      "culoare": "#D7E1F0"
+      "culoare": "#D7E1F0",
+      "fisierTextura": "eris.jpg"
     },
     {
       "nume": "Cometa Halley",
@@ -267,6 +282,7 @@
       "nodAscendentGrade": 125.08,
       "argPeriheliuGrade": 318.15,
       "longMedieJ2000Grade": 135.27,
+      "inclinatieAxaGrade": 6.68,
       "distantaReala": "384,400 km (de Pamant)",
       "perioadaOrbitala": "27.3 zile",
       "culoare": "#C3C3C8",
@@ -289,7 +305,8 @@
       "longMedieJ2000Grade": 106.0,
       "distantaReala": "421,700 km (de Jupiter)",
       "perioadaOrbitala": "1.77 zile",
-      "culoare": "#F0D76E"
+      "culoare": "#F0D76E",
+      "fisierTextura": "io.jpg"
     },
     {
       "nume": "Europa",
@@ -307,7 +324,8 @@
       "longMedieJ2000Grade": 175.7,
       "distantaReala": "671,000 km (de Jupiter)",
       "perioadaOrbitala": "3.55 zile",
-      "culoare": "#DCD7CD"
+      "culoare": "#DCD7CD",
+      "fisierTextura": "europa.jpg"
     },
     {
       "nume": "Ganymede",
@@ -325,7 +343,8 @@
       "longMedieJ2000Grade": 120.5,
       "distantaReala": "1,070,400 km (de Jupiter)",
       "perioadaOrbitala": "7.15 zile",
-      "culoare": "#AFA59B"
+      "culoare": "#AFA59B",
+      "fisierTextura": "ganymede.jpg"
     },
     {
       "nume": "Callisto",
@@ -343,7 +362,8 @@
       "longMedieJ2000Grade": 84.4,
       "distantaReala": "1,882,700 km (de Jupiter)",
       "perioadaOrbitala": "16.69 zile",
-      "culoare": "#91877D"
+      "culoare": "#91877D",
+      "fisierTextura": "callisto.jpg"
     },
     {
       "nume": "Titan",
@@ -362,7 +382,8 @@
       "distantaReala": "1,221,870 km (de Saturn)",
       "perioadaOrbitala": "15.95 zile",
       "culoare": "#EBAF50",
-      "culoareAtmosfera": "#FFC35F"
+      "culoareAtmosfera": "#FFC35F",
+      "fisierTextura": "titan.jpg"
     },
     {
       "nume": "Enceladus",
@@ -380,7 +401,8 @@
       "longMedieJ2000Grade": 198.0,
       "distantaReala": "238,000 km (de Saturn)",
       "perioadaOrbitala": "1.37 zile",
-      "culoare": "#F0F8FF"
+      "culoare": "#F0F8FF",
+      "fisierTextura": "enceladus.jpg"
     },
     {
       "nume": "Triton",
@@ -398,7 +420,8 @@
       "longMedieJ2000Grade": 296.0,
       "distantaReala": "354,760 km (de Neptun)",
       "perioadaOrbitala": "5.88 zile (retrograd)",
-      "culoare": "#C3D7EB"
+      "culoare": "#C3D7EB",
+      "fisierTextura": "triton.jpg"
     }
   ],
   "centuri": [
@@ -421,17 +444,18 @@
       "esteKuiper": true
     }
   ],
+
   "constelatii": [
     {
       "numeConstelatie": "Orion",
       "stele": [
         { "id": "betelgeuse", "nume": "Betelgeuse", "raOre": 5.919, "decGrade": 7.407, "magnitudine": 0.45, "culoare": "#FFBE8C" },
         { "id": "rigel", "nume": "Rigel", "raOre": 5.242, "decGrade": -8.201, "magnitudine": 0.18, "culoare": "#B9D7FF" },
-        { "id": "bellatrix", "raOre": 5.418, "decGrade": 6.349, "magnitudine": 1.64, "culoare": "#C8DCFF" },
-        { "id": "saiph", "raOre": 5.795, "decGrade": -9.669, "magnitudine": 2.07, "culoare": "#C8DCFF" },
-        { "id": "alnitak", "raOre": 5.679, "decGrade": -1.942, "magnitudine": 1.74, "culoare": "#C3DCFF" },
-        { "id": "alnilam", "raOre": 5.603, "decGrade": -1.201, "magnitudine": 1.69, "culoare": "#C3DCFF" },
-        { "id": "mintaka", "raOre": 5.533, "decGrade": -0.299, "magnitudine": 2.25, "culoare": "#C3DCFF" }
+        { "id": "bellatrix", "nume": "Bellatrix", "raOre": 5.418, "decGrade": 6.349, "magnitudine": 1.64, "culoare": "#C8DCFF" },
+        { "id": "saiph", "nume": "Saiph", "raOre": 5.795, "decGrade": -9.669, "magnitudine": 2.07, "culoare": "#C8DCFF" },
+        { "id": "alnitak", "nume": "Alnitak", "raOre": 5.679, "decGrade": -1.942, "magnitudine": 1.74, "culoare": "#C3DCFF" },
+        { "id": "alnilam", "nume": "Alnilam", "raOre": 5.603, "decGrade": -1.201, "magnitudine": 1.69, "culoare": "#C3DCFF" },
+        { "id": "mintaka", "nume": "Mintaka", "raOre": 5.533, "decGrade": -0.299, "magnitudine": 2.25, "culoare": "#C3DCFF" }
       ],
       "lanturi": [
         ["betelgeuse", "bellatrix", "mintaka", "alnilam", "alnitak", "saiph", "rigel", "mintaka"],
@@ -442,9 +466,9 @@
       "numeConstelatie": "Canis Major",
       "stele": [
         { "id": "sirius", "nume": "Sirius", "raOre": 6.752, "decGrade": -16.716, "magnitudine": -1.46, "culoare": "#D2E6FF" },
-        { "id": "adhara", "raOre": 6.977, "decGrade": -28.972, "magnitudine": 1.50, "culoare": "#C8DCFF" },
-        { "id": "wezen", "raOre": 7.139, "decGrade": -26.393, "magnitudine": 1.83, "culoare": "#FFF5D2" },
-        { "id": "mirzam", "raOre": 6.378, "decGrade": -17.955, "magnitudine": 1.98, "culoare": "#C8DCFF" }
+        { "id": "adhara", "nume": "Adhara", "raOre": 6.977, "decGrade": -28.972, "magnitudine": 1.50, "culoare": "#C8DCFF" },
+        { "id": "wezen", "nume": "Wezen", "raOre": 7.139, "decGrade": -26.393, "magnitudine": 1.83, "culoare": "#FFF5D2" },
+        { "id": "mirzam", "nume": "Mirzam", "raOre": 6.378, "decGrade": -17.955, "magnitudine": 1.98, "culoare": "#C8DCFF" }
       ],
       "lanturi": [
         ["mirzam", "sirius", "wezen", "adhara"]
@@ -454,12 +478,12 @@
       "numeConstelatie": "Ursa Mare",
       "stele": [
         { "id": "dubhe", "nume": "Ursa Mare", "raOre": 11.062, "decGrade": 61.751, "magnitudine": 1.81, "culoare": "#FFDCAF" },
-        { "id": "merak", "raOre": 11.030, "decGrade": 56.382, "magnitudine": 2.34, "culoare": "#EBF2FF" },
-        { "id": "phecda", "raOre": 11.897, "decGrade": 53.694, "magnitudine": 2.41, "culoare": "#EBF2FF" },
-        { "id": "megrez", "raOre": 12.257, "decGrade": 57.032, "magnitudine": 3.32, "culoare": "#EBF2FF" },
-        { "id": "alioth", "raOre": 12.900, "decGrade": 55.959, "magnitudine": 1.76, "culoare": "#EBF2FF" },
-        { "id": "mizar", "raOre": 13.398, "decGrade": 54.925, "magnitudine": 2.23, "culoare": "#EBF2FF" },
-        { "id": "alkaid", "raOre": 13.792, "decGrade": 49.313, "magnitudine": 1.85, "culoare": "#C8DCFF" }
+        { "id": "merak", "nume": "Merak", "raOre": 11.030, "decGrade": 56.382, "magnitudine": 2.34, "culoare": "#EBF2FF" },
+        { "id": "phecda", "nume": "Phecda", "raOre": 11.897, "decGrade": 53.694, "magnitudine": 2.41, "culoare": "#EBF2FF" },
+        { "id": "megrez", "nume": "Megrez", "raOre": 12.257, "decGrade": 57.032, "magnitudine": 3.32, "culoare": "#EBF2FF" },
+        { "id": "alioth", "nume": "Alioth", "raOre": 12.900, "decGrade": 55.959, "magnitudine": 1.76, "culoare": "#EBF2FF" },
+        { "id": "mizar", "nume": "Mizar", "raOre": 13.398, "decGrade": 54.925, "magnitudine": 2.23, "culoare": "#EBF2FF" },
+        { "id": "alkaid", "nume": "Alkaid", "raOre": 13.792, "decGrade": 49.313, "magnitudine": 1.85, "culoare": "#C8DCFF" }
       ],
       "lanturi": [
         ["dubhe", "merak", "phecda", "megrez", "dubhe"],
@@ -470,9 +494,9 @@
       "numeConstelatie": "Ursa Mica",
       "stele": [
         { "id": "polaris", "nume": "Polaris", "raOre": 2.530, "decGrade": 89.264, "magnitudine": 1.97, "culoare": "#FFF5D7" },
-        { "id": "yildun", "raOre": 17.536, "decGrade": 86.586, "magnitudine": 4.35, "culoare": "#EBF2FF" },
-        { "id": "kochab", "raOre": 14.845, "decGrade": 74.155, "magnitudine": 2.07, "culoare": "#FFC896" },
-        { "id": "pherkad", "raOre": 15.345, "decGrade": 71.834, "magnitudine": 3.00, "culoare": "#EBF2FF" }
+        { "id": "yildun", "nume": "Yildun", "raOre": 17.536, "decGrade": 86.586, "magnitudine": 4.35, "culoare": "#EBF2FF" },
+        { "id": "kochab", "nume": "Kochab", "raOre": 14.845, "decGrade": 74.155, "magnitudine": 2.07, "culoare": "#FFC896" },
+        { "id": "pherkad", "nume": "Pherkad", "raOre": 15.345, "decGrade": 71.834, "magnitudine": 3.00, "culoare": "#EBF2FF" }
       ],
       "lanturi": [
         ["polaris", "yildun", "kochab", "pherkad", "yildun"]
@@ -482,21 +506,35 @@
       "numeConstelatie": "Cassiopeia",
       "stele": [
         { "id": "schedar", "nume": "Cassiopeia", "raOre": 0.675, "decGrade": 56.537, "magnitudine": 2.24, "culoare": "#FFD2A5" },
-        { "id": "caph", "raOre": 0.152, "decGrade": 59.149, "magnitudine": 2.28, "culoare": "#FFF5DC" },
-        { "id": "gammac", "raOre": 0.945, "decGrade": 60.716, "magnitudine": 2.15, "culoare": "#C3DCFF" },
-        { "id": "ruchbah", "raOre": 1.430, "decGrade": 60.235, "magnitudine": 2.68, "culoare": "#EBF2FF" },
-        { "id": "segin", "raOre": 1.906, "decGrade": 63.670, "magnitudine": 3.35, "culoare": "#C8DCFF" }
+        { "id": "caph", "nume": "Caph", "raOre": 0.152, "decGrade": 59.149, "magnitudine": 2.28, "culoare": "#FFF5DC" },
+        { "id": "gammac", "nume": "Gamma Cas", "raOre": 0.945, "decGrade": 60.716, "magnitudine": 2.15, "culoare": "#C3DCFF" },
+        { "id": "ruchbah", "nume": "Ruchbah", "raOre": 1.430, "decGrade": 60.235, "magnitudine": 2.68, "culoare": "#EBF2FF" },
+        { "id": "segin", "nume": "Segin", "raOre": 1.906, "decGrade": 63.670, "magnitudine": 3.35, "culoare": "#C8DCFF" }
       ],
       "lanturi": [
         ["caph", "schedar", "gammac", "ruchbah", "segin"]
       ]
     },
     {
+      "numeConstelatie": "Pegasus",
+      "stele": [
+        { "id": "markab", "nume": "Markab (Pegasus)", "raOre": 23.079, "decGrade": 15.205, "magnitudine": 2.49, "culoare": "#D2E6FF" },
+        { "id": "scheat", "nume": "Scheat", "raOre": 23.063, "decGrade": 28.083, "magnitudine": 2.42, "culoare": "#FFB982" },
+        { "id": "algenib", "nume": "Algenib", "raOre": 0.220, "decGrade": 15.183, "magnitudine": 2.83, "culoare": "#C3DCFF" },
+        { "id": "alpheratz", "nume": "Alpheratz", "raOre": 0.140, "decGrade": 29.090, "magnitudine": 2.06, "culoare": "#D2E6FF" },
+        { "id": "enif", "nume": "Enif", "raOre": 21.736, "decGrade": 9.875, "magnitudine": 2.38, "culoare": "#FFBE8C" }
+      ],
+      "lanturi": [
+        ["markab", "scheat", "alpheratz", "algenib", "markab"],
+        ["markab", "enif"]
+      ]
+    },
+    {
       "numeConstelatie": "Taur",
       "stele": [
         { "id": "aldebaran", "nume": "Aldebaran (Taur)", "raOre": 4.598, "decGrade": 16.509, "magnitudine": 0.87, "culoare": "#FFB982" },
-        { "id": "elnath", "raOre": 5.438, "decGrade": 28.607, "magnitudine": 1.65, "culoare": "#C8DCFF" },
-        { "id": "zetatau", "raOre": 5.627, "decGrade": 21.142, "magnitudine": 2.97, "culoare": "#C8DCFF" },
+        { "id": "elnath", "nume": "Elnath", "raOre": 5.438, "decGrade": 28.607, "magnitudine": 1.65, "culoare": "#C8DCFF" },
+        { "id": "zetatau", "nume": "Zeta Tau", "raOre": 5.627, "decGrade": 21.142, "magnitudine": 2.97, "culoare": "#C8DCFF" },
         { "id": "pleiade", "nume": "Pleiadele", "raOre": 3.790, "decGrade": 24.105, "magnitudine": 1.60, "culoare": "#B9D7FF" }
       ],
       "lanturi": [
@@ -508,7 +546,7 @@
       "stele": [
         { "id": "castor", "nume": "Castor", "raOre": 7.576, "decGrade": 31.888, "magnitudine": 1.58, "culoare": "#EBF2FF" },
         { "id": "pollux", "nume": "Pollux (Gemeni)", "raOre": 7.755, "decGrade": 28.026, "magnitudine": 1.16, "culoare": "#FFD7AA" },
-        { "id": "alhena", "raOre": 6.628, "decGrade": 16.399, "magnitudine": 1.93, "culoare": "#EBF2FF" }
+        { "id": "alhena", "nume": "Alhena", "raOre": 6.628, "decGrade": 16.399, "magnitudine": 1.93, "culoare": "#EBF2FF" }
       ],
       "lanturi": [
         ["castor", "pollux", "alhena"]
@@ -518,22 +556,47 @@
       "numeConstelatie": "Leu",
       "stele": [
         { "id": "regulus", "nume": "Regulus (Leu)", "raOre": 10.139, "decGrade": 11.967, "magnitudine": 1.36, "culoare": "#C8DCFF" },
-        { "id": "algieba", "raOre": 10.332, "decGrade": 19.841, "magnitudine": 2.01, "culoare": "#FFD7A5" },
-        { "id": "denebola", "raOre": 11.817, "decGrade": 14.572, "magnitudine": 2.14, "culoare": "#EBF2FF" }
+        { "id": "algieba", "nume": "Algieba", "raOre": 10.332, "decGrade": 19.841, "magnitudine": 2.01, "culoare": "#FFD7A5" },
+        { "id": "denebola", "nume": "Denebola", "raOre": 11.817, "decGrade": 14.572, "magnitudine": 2.14, "culoare": "#EBF2FF" }
       ],
       "lanturi": [
         ["regulus", "algieba", "denebola", "regulus"]
       ]
     },
     {
+      "numeConstelatie": "Bootes",
+      "stele": [
+        { "id": "arcturus", "nume": "Arcturus (Bootes)", "raOre": 14.261, "decGrade": 19.182, "magnitudine": -0.05, "culoare": "#FFCD9B" },
+        { "id": "izar", "nume": "Izar", "raOre": 14.750, "decGrade": 27.074, "magnitudine": 2.35, "culoare": "#FFD7AA" },
+        { "id": "muphrid", "nume": "Muphrid", "raOre": 13.911, "decGrade": 18.398, "magnitudine": 2.68, "culoare": "#FFF5DC" },
+        { "id": "nekkar", "nume": "Nekkar", "raOre": 15.032, "decGrade": 40.390, "magnitudine": 3.49, "culoare": "#FFEBB9" }
+      ],
+      "lanturi": [
+        ["muphrid", "arcturus", "izar", "nekkar"]
+      ]
+    },
+    {
       "numeConstelatie": "Scorpion",
       "stele": [
         { "id": "antares", "nume": "Antares (Scorpion)", "raOre": 16.490, "decGrade": -26.432, "magnitudine": 1.06, "culoare": "#FF916E" },
-        { "id": "graffias", "raOre": 16.090, "decGrade": -19.805, "magnitudine": 2.56, "culoare": "#C8DCFF" },
-        { "id": "shaula", "raOre": 17.560, "decGrade": -37.103, "magnitudine": 1.62, "culoare": "#C3DCFF" }
+        { "id": "graffias", "nume": "Graffias", "raOre": 16.090, "decGrade": -19.805, "magnitudine": 2.56, "culoare": "#C8DCFF" },
+        { "id": "shaula", "nume": "Shaula", "raOre": 17.560, "decGrade": -37.103, "magnitudine": 1.62, "culoare": "#C3DCFF" },
+        { "id": "sargas", "nume": "Sargas", "raOre": 17.622, "decGrade": -42.998, "magnitudine": 1.86, "culoare": "#FFF5D2" }
       ],
       "lanturi": [
-        ["graffias", "antares", "shaula"]
+        ["graffias", "antares", "shaula", "sargas"]
+      ]
+    },
+    {
+      "numeConstelatie": "Sagetator",
+      "stele": [
+        { "id": "kaus_australis", "nume": "Kaus Australis", "raOre": 18.403, "decGrade": -34.384, "magnitudine": 1.79, "culoare": "#D2E6FF" },
+        { "id": "nunki", "nume": "Nunki (Sagetator)", "raOre": 18.921, "decGrade": -26.297, "magnitudine": 2.05, "culoare": "#C3DCFF" },
+        { "id": "ascella", "nume": "Ascella", "raOre": 19.043, "decGrade": -29.880, "magnitudine": 2.60, "culoare": "#EBF2FF" },
+        { "id": "kaus_media", "nume": "Kaus Media", "raOre": 18.350, "decGrade": -29.828, "magnitudine": 2.72, "culoare": "#FFD7AA" }
+      ],
+      "lanturi": [
+        ["kaus_australis", "kaus_media", "nunki", "ascella", "kaus_australis"]
       ]
     },
     {
@@ -548,23 +611,60 @@
       ]
     },
     {
+      "numeConstelatie": "Centaurus",
+      "stele": [
+        { "id": "alpha_cen", "nume": "Alpha Centauri", "raOre": 14.660, "decGrade": -60.834, "magnitudine": -0.01, "culoare": "#FFF5D2" },
+        { "id": "hadar", "nume": "Hadar", "raOre": 14.064, "decGrade": -60.373, "magnitudine": 0.61, "culoare": "#C3DCFF" },
+        { "id": "menkent", "nume": "Menkent", "raOre": 14.111, "decGrade": -36.370, "magnitudine": 2.06, "culoare": "#FFD7AA" }
+      ],
+      "lanturi": [
+        ["alpha_cen", "hadar", "menkent"]
+      ]
+    },
+    {
       "numeConstelatie": "Crucea Sudului",
       "stele": [
         { "id": "acrux", "nume": "Crucea Sudului", "raOre": 12.443, "decGrade": -63.099, "magnitudine": 0.77, "culoare": "#C3DCFF" },
-        { "id": "gacrux", "raOre": 12.519, "decGrade": -57.113, "magnitudine": 1.59, "culoare": "#FFAF82" },
-        { "id": "mimosa", "raOre": 12.795, "decGrade": -59.688, "magnitudine": 1.25, "culoare": "#C3DCFF" },
-        { "id": "imai", "raOre": 12.252, "decGrade": -58.748, "magnitudine": 2.79, "culoare": "#C8DCFF" }
+        { "id": "gacrux", "nume": "Gacrux", "raOre": 12.519, "decGrade": -57.113, "magnitudine": 1.59, "culoare": "#FFAF82" },
+        { "id": "mimosa", "nume": "Mimosa", "raOre": 12.795, "decGrade": -59.688, "magnitudine": 1.25, "culoare": "#C3DCFF" },
+        { "id": "imai", "nume": "Imai", "raOre": 12.252, "decGrade": -58.748, "magnitudine": 2.79, "culoare": "#C8DCFF" }
       ],
       "lanturi": [
         ["acrux", "gacrux"],
         ["mimosa", "imai"]
       ]
+    },
+    {
+      "numeConstelatie": "Carina",
+      "stele": [
+        { "id": "canopus", "nume": "Canopus", "raOre": 6.399, "decGrade": -52.695, "magnitudine": -0.74, "culoare": "#F5F8FF" },
+        { "id": "miaplacidus", "nume": "Miaplacidus", "raOre": 9.220, "decGrade": -69.717, "magnitudine": 1.67, "culoare": "#EBF2FF" },
+        { "id": "avior", "nume": "Avior", "raOre": 8.375, "decGrade": -59.509, "magnitudine": 1.86, "culoare": "#FFD2A5" }
+      ],
+      "lanturi": [
+        ["canopus", "avior", "miaplacidus"]
+      ]
+    },
+    {
+      "numeConstelatie": "Eridanus",
+      "stele": [
+        { "id": "achernar", "nume": "Achernar", "raOre": 1.629, "decGrade": -57.237, "magnitudine": 0.46, "culoare": "#C3DCFF" },
+        { "id": "acamar", "nume": "Acamar", "raOre": 2.971, "decGrade": -40.305, "magnitudine": 2.88, "culoare": "#EBF2FF" },
+        { "id": "zaurak", "nume": "Zaurak", "raOre": 3.967, "decGrade": -13.509, "magnitudine": 2.97, "culoare": "#FFB982" }
+      ],
+      "lanturi": [
+        ["achernar", "acamar", "zaurak"]
+      ]
     }
   ],
   "steleIzolate": [
-    { "id": "canopus", "nume": "Canopus", "raOre": 6.399, "decGrade": -52.695, "magnitudine": -0.74, "culoare": "#F5F8FF" },
-    { "id": "arcturus", "nume": "Arcturus", "raOre": 14.261, "decGrade": 19.182, "magnitudine": -0.05, "culoare": "#FFCD9B" },
+    { "id": "fomalhaut", "nume": "Fomalhaut", "raOre": 22.961, "decGrade": -29.622, "magnitudine": 1.16, "culoare": "#EBF2FF" },
     { "id": "capella", "nume": "Capella", "raOre": 5.278, "decGrade": 45.997, "magnitudine": 0.08, "culoare": "#FFEBB9" },
-    { "id": "spica", "nume": "Spica (Fecioara)", "raOre": 13.419, "decGrade": -11.161, "magnitudine": 0.98, "culoare": "#C3DCFF" }
+    { "id": "spica", "nume": "Spica (Fecioara)", "raOre": 13.419, "decGrade": -11.161, "magnitudine": 0.98, "culoare": "#C3DCFF" },
+    { "id": "procyon", "nume": "Procyon", "raOre": 7.655, "decGrade": 5.225, "magnitudine": 0.34, "culoare": "#FFF5DC" },
+    { "id": "alphard", "nume": "Alphard (Hidra)", "raOre": 9.460, "decGrade": -8.659, "magnitudine": 1.98, "culoare": "#FFB982" },
+    { "id": "hamal", "nume": "Hamal (Berbec)", "raOre": 2.120, "decGrade": 23.462, "magnitudine": 2.00, "culoare": "#FFD2A5" },
+    { "id": "diphda", "nume": "Diphda (Balena)", "raOre": 0.726, "decGrade": -17.987, "magnitudine": 2.04, "culoare": "#FFD7AA" },
+    { "id": "peacock", "nume": "Peacock (Paunul)", "raOre": 20.427, "decGrade": -56.735, "magnitudine": 1.94, "culoare": "#C3DCFF" }
   ]
 }
