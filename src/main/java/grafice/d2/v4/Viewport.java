@@ -1,8 +1,8 @@
 package grafice.d2.v4;
 
 public class Viewport {
-    private double scaleX = 40.0;
-    private double scaleY = 40.0;
+    private double scaleX = 120.0; // Zoom inițial mai bun pentru curbe gen inimă
+    private double scaleY = 120.0;
     private double offsetX = 0;
     private double offsetY = 0;
 
@@ -19,8 +19,8 @@ public class Viewport {
     }
 
     public void reset() {
-        scaleX = 40.0;
-        scaleY = 40.0;
+        scaleX = 100.0;
+        scaleY = 100.0;
         offsetX = 0;
         offsetY = 0;
     }
@@ -42,6 +42,10 @@ public class Viewport {
 
     public double toMathX(int pixelX, int width) {
         return (pixelX - getOriginX(width)) / scaleX;
+    }
+
+    public double toMathY(int pixelY, int height) {
+        return (getOriginY(height) - pixelY) / scaleY;
     }
 
     public int toPixelX(double mathX, int width) {

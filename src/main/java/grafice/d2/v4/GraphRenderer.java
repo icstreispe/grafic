@@ -8,23 +8,31 @@ import java.util.List;
 public class GraphRenderer {
     private static final Color GRID_COLOR = new Color(235, 235, 235);
     private static final Color GUIDE_LINE_COLOR = new Color(180, 180, 180);
-    private static final Color TOOLTIP_BG = new Color(30, 41, 59, 230);
-    private static final Color TOOLTIP_F_COLOR = new Color(147, 197, 253);
-    private static final Color TOOLTIP_G_COLOR = new Color(134, 239, 172);
+    private static final Color TOOLTIP_BG = new Color(30, 41, 59, 235);
+
+    private static class TooltipLine {
+        String text;
+        Color color;
+        TooltipLine(String text, Color color) {
+            this.text = text;
+            this.color = color;
+        }
+    }
 
     public void render(Graphics2D g2, Viewport viewport, int width, int height,
-                       String exprF, Color colorF, String exprG, Color colorG, Point mousePos) {
+                       List<EquationItem> equations, Point mousePos) {
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
         drawBackground(g2, width, height);
         drawGrid(g2, viewport, width, height);
         drawAxesAndLabels(g2, viewport, width, height);
 
-        drawFunction(g2, viewport, width, height, exprF, colorF);
-        drawFunction(g2, viewport, width, height, exprG, colorG);
+        for (EquationItem eq : equations) {
+            drawFunction(g2, viewport, width, height, eq.expression, eq.color);
+        }
 
         if (mousePos != null) {
-            drawInteractiveOverlay(g2, viewport, width, height, exprF, colorF, exprG, colorG, mousePos);
+            drawInteractiveOverlay(g2, viewport, width, height, equations, mousePos);
         }
     }
 
@@ -90,29 +98,35 @@ public class GraphRenderer {
 
     private void drawFunction(Graphics2D g2, Viewport viewport, int width, int height, String expr, Color color) {
         if (expr == null || expr.isEmpty()) return;
-        Path2D path = FunctionEvaluator.buildCurvePath(expr, viewport, width, height);
+
+        Path2D path = FunctionEvaluator.isImplicit(expr)
+                ? FunctionEvaluator.buildImplicitPath(expr, viewport, width, height)
+                : FunctionEvaluator.buildExplicitPath(expr, viewport, width, height);
+
         g2.setColor(color);
-        g2.setStroke(new BasicStroke(2.5f));
+        g2.setStroke(new BasicStroke(2.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g2.draw(path);
     }
 
     private void drawInteractiveOverlay(Graphics2D g2, Viewport viewport, int width, int height,
-                                        String exprF, Color colorF, String exprG, Color colorG, Point mousePos) {
+                                        List<EquationItem> equations, Point mousePos) {
         double mathX = viewport.toMathX(mousePos.x, width);
-        int pointPx = mousePos.x;
+        double mathY = viewport.toMathY(mousePos.y, height);
 
-        // Linie verticală de ghidaj
         Stroke dashed = new BasicStroke(1, BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL, 0, new float[]{4}, 0);
         g2.setStroke(dashed);
         g2.setColor(GUIDE_LINE_COLOR);
-        g2.drawLine(pointPx, 0, pointPx, height);
+        g2.drawLine(mousePos.x, 0, mousePos.x, height);
+        g2.drawLine(0, mousePos.y, width, mousePos.y);
 
-        Double valF = FunctionEvaluator.evaluateSafe(exprF, mathX);
-        Double valG = FunctionEvaluator.evaluateSafe(exprG, mathX);
+        for (EquationItem eq : equations) {
+            if (!eq.expression.isEmpty() && !FunctionEvaluator.isImplicit(eq.expression)) {
+                Double valY = FunctionEvaluator.evaluateSafe(eq.expression, mathX, 0);
+                drawPointMarkerIfVisible(g2, viewport, height, mousePos.x, valY, eq.color);
+            }
+        }
 
-        drawPointMarkerIfVisible(g2, viewport, height, pointPx, valF, colorF);
-        drawPointMarkerIfVisible(g2, viewport, height, pointPx, valG, colorG);
-        drawTooltip(g2, width, height, mousePos, mathX, exprF, valF, exprG, valG);
+        drawTooltip(g2, width, height, mousePos, mathX, mathY, equations);
     }
 
     private void drawPointMarkerIfVisible(Graphics2D g2, Viewport viewport, int height, int px, Double valY, Color color) {
@@ -128,19 +142,34 @@ public class GraphRenderer {
     }
 
     private void drawTooltip(Graphics2D g2, int width, int height, Point mousePos,
-                             double mathX, String exprF, Double valF, String exprG, Double valG) {
-        List<String> lines = new ArrayList<>();
-        lines.add(String.format("x = %.2f", mathX));
-        if (!exprF.isEmpty()) {
-            lines.add("f(x) = " + (valF != null ? String.format("%.2f", valF) : "nedefinit"));
-        }
-        if (!exprG.isEmpty()) {
-            lines.add("g(x) = " + (valG != null ? String.format("%.2f", valG) : "nedefinit"));
+                             double mathX, double mathY, List<EquationItem> equations) {
+        List<TooltipLine> lines = new ArrayList<>();
+        lines.add(new TooltipLine(String.format("x = %.2f, y = %.2f", mathX, mathY), Color.WHITE));
+
+        for (int i = 0; i < equations.size(); i++) {
+            EquationItem eq = equations.get(i);
+            if (eq.expression.isEmpty()) continue;
+
+            // Deschidem puțin culoarea ca să fie vizibilă pe fundalul închis al tooltip-ului
+            Color brightColor = brightenForDarkBg(eq.color);
+            int idx = i + 1;
+
+            if (FunctionEvaluator.isImplicit(eq.expression)) {
+                Double val = FunctionEvaluator.evaluateSafe(FunctionEvaluator.normalizeImplicit(eq.expression), mathX, mathY);
+                lines.add(new TooltipLine(
+                        String.format("E%d(x,y) = %s", idx, val != null ? String.format("%.3f", val) : "nedef."),
+                        brightColor));
+            } else {
+                Double val = FunctionEvaluator.evaluateSafe(eq.expression, mathX, 0);
+                lines.add(new TooltipLine(
+                        String.format("f%d(x) = %s", idx, val != null ? String.format("%.2f", val) : "nedef."),
+                        brightColor));
+            }
         }
 
         g2.setFont(new Font("SansSerif", Font.BOLD, 12));
         FontMetrics fm = g2.getFontMetrics();
-        int maxW = lines.stream().mapToInt(fm::stringWidth).max().orElse(0);
+        int maxW = lines.stream().mapToInt(l -> fm.stringWidth(l.text)).max().orElse(0);
 
         int boxW = maxW + 16;
         int boxH = lines.size() * fm.getHeight() + 8;
@@ -151,14 +180,18 @@ public class GraphRenderer {
         g2.fillRoundRect(boxX, boxY, boxW, boxH, 8, 8);
 
         int textY = boxY + fm.getAscent() + 4;
-        for (int i = 0; i < lines.size(); i++) {
-            if (i == 0) g2.setColor(Color.WHITE);
-            else if (lines.get(i).startsWith("f(x)")) g2.setColor(TOOLTIP_F_COLOR);
-            else g2.setColor(TOOLTIP_G_COLOR);
-
-            g2.drawString(lines.get(i), boxX + 8, textY);
+        for (TooltipLine line : lines) {
+            g2.setColor(line.color);
+            g2.drawString(line.text, boxX + 8, textY);
             textY += fm.getHeight();
         }
+    }
+
+    private Color brightenForDarkBg(Color c) {
+        int r = Math.min(255, (int) (c.getRed() * 0.5 + 128));
+        int g = Math.min(255, (int) (c.getGreen() * 0.5 + 128));
+        int b = Math.min(255, (int) (c.getBlue() * 0.5 + 128));
+        return new Color(r, g, b);
     }
 
     private String formatNumber(double val) {
