@@ -1,9 +1,14 @@
 package grafice.d2;
 
-// Parser matematic pentru evaluarea expresiilor introduse ca String
 public class MathParser {
 
     public static double evaluate(final String str, final double xValue) {
+        return evaluate(str, xValue, 0.0);
+    }
+
+    public static double evaluate(final String rawStr, final double xValue, final double yValue) {
+        final String str = preprocess(rawStr);
+
         return new Object() {
             int pos = -1, ch;
 
@@ -53,7 +58,7 @@ public class MathParser {
                 int startPos = this.pos;
                 if (eat('(')) {
                     x = parseExpression();
-                    eat(')');
+                    if (!eat(')')) throw new RuntimeException("Lipsește ')'");
                 } else if ((ch >= '0' && ch <= '9') || ch == '.') {
                     while ((ch >= '0' && ch <= '9') || ch == '.') nextChar();
                     x = Double.parseDouble(str.substring(startPos, this.pos));
@@ -62,6 +67,8 @@ public class MathParser {
                     String func = str.substring(startPos, this.pos);
                     if (func.equals("x")) {
                         x = xValue;
+                    } else if (func.equals("y")) {
+                        x = yValue;
                     } else if (func.equals("pi")) {
                         x = Math.PI;
                     } else if (func.equals("e")) {
@@ -69,27 +76,14 @@ public class MathParser {
                     } else {
                         x = parseFactor();
                         switch (func) {
-                            case "sqrt":
-                                x = Math.sqrt(x);
-                                break;
-                            case "sin":
-                                x = Math.sin(x);
-                                break;
-                            case "cos":
-                                x = Math.cos(x);
-                                break;
-                            case "tan":
-                                x = Math.tan(x);
-                                break;
-                            case "log":
-                                x = Math.log10(x);
-                                break;
-                            case "ln":
-                                x = Math.log(x);
-                                break;
-                            case "abs":
-                                x = Math.abs(x);
-                                break;
+                            case "sqrt": x = Math.sqrt(x); break;
+                            case "sin":  x = Math.sin(x); break;
+                            case "cos":  x = Math.cos(x); break;
+                            case "tan":  x = Math.tan(x); break;
+                            case "log":  x = Math.log10(x); break;
+                            case "ln":   x = Math.log(x); break;
+                            case "abs":  x = Math.abs(x); break;
+                            case "exp":  x = Math.exp(x); break;
                             default:
                                 throw new RuntimeException("Funcție necunoscută: " + func);
                         }
@@ -102,5 +96,13 @@ public class MathParser {
                 return x;
             }
         }.parse();
+    }
+
+    private static String preprocess(String s) {
+        if (s == null) return "";
+        s = s.toLowerCase().replaceAll("\\s+", "");
+        s = s.replaceAll("(\\d)([xy(a-z])", "$1*$2");
+        s = s.replaceAll("([xy)])([xy(0-9a-z])", "$1*$2");
+        return s;
     }
 }

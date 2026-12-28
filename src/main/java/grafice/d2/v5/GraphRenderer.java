@@ -4,29 +4,32 @@ import java.awt.*;
 import java.awt.geom.Path2D;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class GraphRenderer {
     private static final Color GRID_COLOR = new Color(235, 235, 235);
     private static final Color GUIDE_LINE_COLOR = new Color(180, 180, 180);
-    private static final Color INTERSECTION_COLOR = new Color(220, 38, 38); // Roșu aprins
+    private static final Color INTERSECTION_COLOR = new Color(220, 38, 38);
     private static final Color TOOLTIP_BG = new Color(30, 41, 59, 235);
 
     public void render(Graphics2D g2, Viewport viewport, int width, int height,
-                       List<MathFunction> functions, List<IntersectionPoint> intersections, Point mousePos) {
+                       Map<MathFunction, Path2D> cachedPaths, List<IntersectionPoint> intersections, Point mousePos) {
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
         drawBackground(g2, width, height);
         drawGrid(g2, viewport, width, height);
         drawAxesAndLabels(g2, viewport, width, height);
 
-        for (MathFunction fn : functions) {
-            drawFunction(g2, viewport, width, height, fn);
+        g2.setStroke(new BasicStroke(2.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        for (Map.Entry<MathFunction, Path2D> entry : cachedPaths.entrySet()) {
+            g2.setColor(entry.getKey().getColor());
+            g2.draw(entry.getValue());
         }
 
         drawIntersections(g2, viewport, width, height, intersections);
 
         if (mousePos != null) {
-            drawInteractiveOverlay(g2, viewport, width, height, functions, intersections, mousePos);
+            drawInteractiveOverlay(g2, viewport, width, height, cachedPaths, intersections, mousePos);
         }
     }
 
@@ -90,14 +93,6 @@ public class GraphRenderer {
         }
     }
 
-    private void drawFunction(Graphics2D g2, Viewport viewport, int width, int height, MathFunction fn) {
-        if (!fn.isValid()) return;
-        Path2D path = FunctionEvaluator.buildCurvePath(fn.getExpression(), viewport, width, height);
-        g2.setColor(fn.getColor());
-        g2.setStroke(new BasicStroke(2.5f));
-        g2.draw(path);
-    }
-
     private void drawIntersections(Graphics2D g2, Viewport viewport, int width, int height,
                                    List<IntersectionPoint> intersections) {
         for (IntersectionPoint pt : intersections) {
@@ -119,19 +114,21 @@ public class GraphRenderer {
     }
 
     private void drawInteractiveOverlay(Graphics2D g2, Viewport viewport, int width, int height,
-                                        List<MathFunction> functions, List<IntersectionPoint> intersections, Point mousePos) {
+                                        Map<MathFunction, Path2D> cachedPaths,
+                                        List<IntersectionPoint> intersections, Point mousePos) {
         double mathX = viewport.toMathX(mousePos.x, width);
+        double mathY = viewport.toMathY(mousePos.y, height);
         int pointPx = mousePos.x;
 
         Stroke dashed = new BasicStroke(1, BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL, 0, new float[]{4}, 0);
         g2.setStroke(dashed);
         g2.setColor(GUIDE_LINE_COLOR);
         g2.drawLine(pointPx, 0, pointPx, height);
+        g2.drawLine(0, mousePos.y, width, mousePos.y);
 
         List<TooltipLine> lines = new ArrayList<>();
-        lines.add(new TooltipLine(String.format("x = %.2f", mathX), Color.WHITE));
+        lines.add(new TooltipLine(String.format("x = %.2f, y = %.2f", mathX, mathY), Color.WHITE));
 
-        // Verificăm dacă cursorul este aproape (sub 15 pixeli) de un punct de intersecție
         for (IntersectionPoint pt : intersections) {
             int ix = viewport.toPixelX(pt.getX(), width);
             int iy = viewport.toPixelY(pt.getY(), height);
@@ -143,17 +140,24 @@ public class GraphRenderer {
             }
         }
 
-        for (MathFunction fn : functions) {
-            if (!fn.isValid()) continue;
-            Double valY = FunctionEvaluator.evaluateSafe(fn.getExpression(), mathX);
-            if (valY != null) {
-                int py = viewport.toPixelY(valY, height);
-                if (py >= -50 && py <= height + 50) {
-                    drawMarker(g2, pointPx, py, fn.getColor());
-                }
-                lines.add(new TooltipLine(String.format("%s(x) = %.2f", fn.getName(), valY), brightenColor(fn.getColor())));
+        for (MathFunction fn : cachedPaths.keySet()) {
+            if (fn.isImplicit()) {
+                Double val = FunctionEvaluator.evaluateSafe(fn.getNormalizedExpr(), mathX, mathY);
+                lines.add(new TooltipLine(
+                        String.format("%s(x,y) = %s", fn.getName(), val != null ? String.format("%.3f", val) : "nedef."),
+                        brightenColor(fn.getColor())
+                ));
             } else {
-                lines.add(new TooltipLine(fn.getName() + "(x) = nedefinit", brightenColor(fn.getColor())));
+                Double valY = FunctionEvaluator.evaluateSafe(fn.getExpression(), mathX);
+                if (valY != null) {
+                    int py = viewport.toPixelY(valY, height);
+                    if (py >= -50 && py <= height + 50) {
+                        drawMarker(g2, pointPx, py, fn.getColor());
+                    }
+                    lines.add(new TooltipLine(String.format("%s(x) = %.2f", fn.getName(), valY), brightenColor(fn.getColor())));
+                } else {
+                    lines.add(new TooltipLine(fn.getName() + "(x) = nedefinit", brightenColor(fn.getColor())));
+                }
             }
         }
 

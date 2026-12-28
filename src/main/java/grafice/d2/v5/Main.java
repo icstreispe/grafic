@@ -1,10 +1,16 @@
 package grafice.d2.v5;
 
+import com.formdev.flatlaf.FlatLightLaf;
+import lombok.SneakyThrows;
+
 import javax.swing.*;
 import java.awt.*;
 
 public class Main {
+    @SneakyThrows
     public static void main(String[] args) {
+//        UIManager.setLookAndFeel(new FlatLightLaf());
+
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("Plotter Funcții Matematice");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -22,7 +28,7 @@ public class Main {
             JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 8));
             JTextField nameField = new JTextField("f", 3);
             JTextField exprField = new JTextField("x^2", 18);
-            JButton addBtn = new JButton("Adaugă funcție");
+            JButton addBtn = new JButton("<html><b><font color='blue'>Adaugă</font> funcție</b></html>");
             JButton clearBtn = new JButton("Șterge tot");
             JButton autoScaleBtn = new JButton("Auto-Scale");
             JButton resetBtn = new JButton("Reset View");

@@ -15,18 +15,18 @@ public class FunctionPlotter extends JFrame {
     private final JLabel coordsLabel;
 
     private static final Color[] PALETTE = {
+            new Color(220, 38, 38),
             new Color(0, 102, 204),
             new Color(22, 163, 74),
             new Color(147, 51, 234),
             new Color(234, 88, 12),
-            new Color(13, 148, 136),
-            new Color(219, 39, 119)
+            new Color(13, 148, 136)
     };
 
     private static final String[] FUNCTION_NAMES = {"f", "g", "h", "p", "q", "r", "s", "t"};
 
     public FunctionPlotter() {
-        setTitle("Grafic Functii Matematice");
+        setTitle("Grafic Functii & Ecuatii Implicite");
         setSize(1050, 720);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -36,7 +36,6 @@ public class FunctionPlotter extends JFrame {
         topWrapper.setBorder(BorderFactory.createEmptyBorder(6, 10, 6, 10));
         topWrapper.setBackground(new Color(248, 250, 252));
 
-        // Grila compacta pe 2 coloane pentru functii
         rowsContainer = new JPanel(new GridLayout(0, 2, 12, 4));
         rowsContainer.setOpaque(false);
 
@@ -47,11 +46,11 @@ public class FunctionPlotter extends JFrame {
         scrollPane.getVerticalScrollBar().setUnitIncrement(12);
         topWrapper.add(scrollPane, BorderLayout.CENTER);
 
-        // Butoane compacte in dreapta
         JPanel buttonsPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 2));
         buttonsPanel.setOpaque(false);
 
-        JButton addButton = createCompactButton("+ Functie", false);
+        JButton addButton = createCompactButton("+", true);
+        addButton.setToolTipText("Adauga o functie sau ecuatie noua");
         JButton plotButton = createCompactButton("Deseneaza", true);
         JButton resetButton = createCompactButton("Reset 1:1", false);
 
@@ -68,11 +67,11 @@ public class FunctionPlotter extends JFrame {
         JPanel bottomPanel = new JPanel(new BorderLayout());
         bottomPanel.setBorder(BorderFactory.createEmptyBorder(4, 10, 4, 10));
 
-        JLabel infoLabel = new JLabel("Rotita mouse: Zoom | Click + Drag: Muta | Enter in casuta: Actualizeaza");
+        JLabel infoLabel = new JLabel("Rotita mouse: Zoom | Click + Drag: Muta | Enter: Actualizeaza | Suporta f(x) si F(x,y) = 0");
         infoLabel.setFont(new Font("SansSerif", Font.ITALIC, 11));
         bottomPanel.add(infoLabel, BorderLayout.WEST);
 
-        coordsLabel = new JLabel("x = -");
+        coordsLabel = new JLabel("x = - | y = -");
         coordsLabel.setFont(new Font("Monospaced", Font.BOLD, 12));
         bottomPanel.add(coordsLabel, BorderLayout.EAST);
 
@@ -83,8 +82,7 @@ public class FunctionPlotter extends JFrame {
         plotButton.addActionListener(e -> updatePlot(true));
         resetButton.addActionListener(e -> graphPanel.resetView());
 
-        addFunctionRow("x^2");
-        addFunctionRow("1.2^x");
+        addFunctionRow("(x^2 + y^2 - 1)^3 - x^2*y^3 = 0");
 
         SwingUtilities.invokeLater(() -> updatePlot(true));
     }
@@ -131,8 +129,7 @@ public class FunctionPlotter extends JFrame {
     }
 
     private void reassignNamesAndColors() {
-        for (int i = 0; Math.max(i, functionRows.size() - 1) == functionRows.size() - 1; i++) {
-            if (functionRows.isEmpty()) break;
+        for (int i = 0; i != functionRows.size(); i++) {
             FunctionRow row = functionRows.get(i);
             String name = getNameForIndex(i);
             Color color = PALETTE[i % PALETTE.length];
@@ -141,7 +138,6 @@ public class FunctionPlotter extends JFrame {
     }
 
     private void refreshRowsLayout() {
-        // Calculam cate randuri de cate 2 functii avem (minim 1, maxim 3 vizibile fara scroll)
         int totalRows = (int) Math.ceil(functionRows.size() / 2.0);
         int visibleRows = Math.max(1, Math.min(totalRows, 3));
         int dynamicHeight = visibleRows * 30;
@@ -159,12 +155,15 @@ public class FunctionPlotter extends JFrame {
             String expr = row.inputField.getText().trim();
             if (expr.isEmpty()) continue;
 
+            MathFunction fn = new MathFunction(row.name, expr, row.color);
+            row.updateLabelStyle(fn.isImplicit());
+
             try {
-                MathParser.evaluate(expr, 1.0);
-                activeFunctions.add(new MathFunction(row.name, expr, row.color));
+                MathParser.evaluate(fn.getNormalizedExpr(), 1.0, 1.0);
+                activeFunctions.add(fn);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this,
-                        "Expresie invalida la functia " + row.name + "(x)!\nVerifica sintaxa: " + expr,
+                        "Expresie invalida la " + row.name + "!\nVerifica sintaxa: " + expr,
                         "Eroare de sintaxa",
                         JOptionPane.ERROR_MESSAGE);
                 row.inputField.requestFocusInWindow();
@@ -173,7 +172,7 @@ public class FunctionPlotter extends JFrame {
         }
 
         if (activeFunctions.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Introdu cel putin o functie!", "Atentie", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Introdu cel putin o functie sau ecuatie!", "Atentie", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -196,11 +195,11 @@ public class FunctionPlotter extends JFrame {
 
             panel = new JPanel(new BorderLayout(5, 0));
             panel.setOpaque(false);
-            panel.setPreferredSize(new Dimension(280, 26));
+            panel.setPreferredSize(new Dimension(290, 26));
 
             label = new JLabel();
             label.setFont(new Font("SansSerif", Font.BOLD, 12));
-            label.setPreferredSize(new Dimension(46, 24));
+            label.setPreferredSize(new Dimension(48, 24));
 
             inputField = new JTextField(initialExpr);
             inputField.setFont(new Font("SansSerif", Font.PLAIN, 13));
@@ -214,7 +213,7 @@ public class FunctionPlotter extends JFrame {
             removeBtn.setContentAreaFilled(false);
             removeBtn.setBorder(BorderFactory.createEmptyBorder(0, 4, 0, 4));
             removeBtn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-            removeBtn.setToolTipText("Elimina functia");
+            removeBtn.setToolTipText("Elimina");
             removeBtn.addActionListener(e -> removeFunctionRow(this));
 
             panel.add(label, BorderLayout.WEST);
@@ -227,12 +226,17 @@ public class FunctionPlotter extends JFrame {
         void updateIdentity(String newName, Color newColor) {
             this.name = newName;
             this.color = newColor;
-            label.setText(newName + "(x) =");
+            boolean isImp = new MathFunction(newName, inputField.getText(), newColor).isImplicit();
+            updateLabelStyle(isImp);
             label.setForeground(newColor);
             inputField.setBorder(BorderFactory.createCompoundBorder(
                     BorderFactory.createMatteBorder(1, 3, 1, 1, newColor),
                     BorderFactory.createEmptyBorder(2, 6, 2, 6)
             ));
+        }
+
+        void updateLabelStyle(boolean isImplicit) {
+            label.setText(isImplicit ? name + ":" : name + "(x) =");
         }
     }
 

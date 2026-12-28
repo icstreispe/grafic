@@ -1,8 +1,8 @@
 package grafice.d2.v5;
 
 public class Viewport {
-    private double scaleX = 40.0;
-    private double scaleY = 40.0;
+    private double scaleX = 100.0;
+    private double scaleY = 100.0;
     private double offsetX = 0;
     private double offsetY = 0;
 
@@ -19,8 +19,8 @@ public class Viewport {
     }
 
     public void reset() {
-        scaleX = 40.0;
-        scaleY = 40.0;
+        scaleX = 100.0;
+        scaleY = 100.0;
         offsetX = 0;
         offsetY = 0;
     }
@@ -32,37 +32,18 @@ public class Viewport {
         this.offsetY = offsetY;
     }
 
-    public double getOriginX(int width) {
-        return width / 2.0 + offsetX;
-    }
+    public double getOriginX(int width) { return width / 2.0 + offsetX; }
+    public double getOriginY(int height) { return height / 2.0 + offsetY; }
 
-    public double getOriginY(int height) {
-        return height / 2.0 + offsetY;
-    }
+    public double toMathX(int pixelX, int width) { return (pixelX - getOriginX(width)) / scaleX; }
+    public double toMathY(int pixelY, int height) { return (getOriginY(height) - pixelY) / scaleY; }
 
-    public double toMathX(int pixelX, int width) {
-        return (pixelX - getOriginX(width)) / scaleX;
-    }
+    public int toPixelX(double mathX, int width) { return (int) Math.round(getOriginX(width) + mathX * scaleX); }
+    public double toPixelYDouble(double mathY, int height) { return getOriginY(height) - (mathY * scaleY); }
+    public int toPixelY(double mathY, int height) { return (int) Math.round(toPixelYDouble(mathY, height)); }
 
-    public int toPixelX(double mathX, int width) {
-        return (int) Math.round(getOriginX(width) + mathX * scaleX);
-    }
-
-    public double toPixelYDouble(double mathY, int height) {
-        return getOriginY(height) - (mathY * scaleY);
-    }
-
-    public int toPixelY(double mathY, int height) {
-        return (int) Math.round(toPixelYDouble(mathY, height));
-    }
-
-    public double getNiceStepX() {
-        return calculateNiceStep(scaleX);
-    }
-
-    public double getNiceStepY() {
-        return calculateNiceStep(scaleY);
-    }
+    public double getNiceStepX() { return calculateNiceStep(scaleX); }
+    public double getNiceStepY() { return calculateNiceStep(scaleY); }
 
     private double calculateNiceStep(double scale) {
         double rawStep = 60.0 / scale;
