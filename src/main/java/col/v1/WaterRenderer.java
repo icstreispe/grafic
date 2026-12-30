@@ -6,8 +6,7 @@ import com.jme3.material.RenderState;
 import com.jme3.math.ColorRGBA;
 import com.jme3.math.Vector3f;
 import com.jme3.renderer.queue.RenderQueue;
-import com.jme3.scene.Geometry;
-import com.jme3.scene.Spatial;
+import com.jme3.scene.*;
 import com.jme3.texture.Texture;
 import lombok.RequiredArgsConstructor;
 
@@ -19,21 +18,46 @@ public class WaterRenderer implements ObjectRenderer {
 
     @Override
     public Spatial build() {
-        float w = sampler.mapData.width * TerrainSampler.TILE_SIZE;
-        float h = sampler.mapData.height * TerrainSampler.TILE_SIZE;
-        Material mat = new Material(assetManager, "Common/MatDefs/Misc/Unshaded.j3md");
-        mat.setColor("Color", new ColorRGBA(0.05f, 0.36f, 0.72f, 0.52f));
-        try {
-            Texture tex = assetManager.loadTexture("Terrain/Water/water.dds");
-            tex.setWrap(Texture.WrapMode.Repeat);
-            mat.setTexture("ColorMap", tex);
-        } catch (Exception ignored) {}
-        mat.getAdditionalRenderState().setBlendMode(RenderState.BlendMode.Alpha);
+        int mw = sampler.mapData.width, mh = sampler.mapData.height;
+        float w = mw * TerrainSampler.TILE_SIZE, h = mh * TerrainSampler.TILE_SIZE;
+        float waterSurfaceY = -0.15f;
 
-        Geometry water = new QuadMeshBuilder()
-            .addQuad(new Vector3f(0, 0f, h), new Vector3f(0, 0f, 0), new Vector3f(w, 0f, h), new Vector3f(w, 0f, 0), 36f)
-            .buildGeometry("WaterSurface", mat);
+        QuadMeshBuilder qb = new QuadMeshBuilder();
+        qb.addQuad(
+            new Vector3f(0, waterSurfaceY, h), new Vector3f(0, waterSurfaceY, 0),
+            new Vector3f(w, waterSurfaceY, h), new Vector3f(w, waterSurfaceY, 0),
+            260f
+        );
+
+        Geometry water = qb.buildGeometry("WaterPlane", createSubmergedWaterMaterial());
         water.setQueueBucket(RenderQueue.Bucket.Transparent);
         return water;
+    }
+
+    private Material createSubmergedWaterMaterial() {
+        Material mat = new Material(assetManager, "Common/MatDefs/Light/Lighting.j3md");
+        mat.setBoolean("UseMaterialColors", true);
+        mat.setColor("Diffuse", new ColorRGBA(0.08f, 0.24f, 0.30f, 0.64f));
+        mat.setColor("Ambient", new ColorRGBA(0.08f, 0.24f, 0.30f, 0.64f));
+        mat.setColor("Specular", new ColorRGBA(0.35f, 0.55f, 0.62f, 0.64f));
+        mat.setFloat("Shininess", 28f);
+
+        Texture waveTex = loadWaveTexture();
+        if (waveTex != null) mat.setTexture("DiffuseMap", waveTex);
+
+        mat.getAdditionalRenderState().setBlendMode(RenderState.BlendMode.Alpha);
+        mat.getAdditionalRenderState().setDepthWrite(false);
+        return mat;
+    }
+
+    private Texture loadWaveTexture() {
+        for (String path : new String[]{"Terrain/Textures/OceanDETAIL.dds", "Terrain/Textures/CoastDETAIL.dds"}) {
+            try {
+                Texture tex = assetManager.loadTexture(path);
+                tex.setWrap(Texture.WrapMode.Repeat);
+                return tex;
+            } catch (Exception ignored) {}
+        }
+        return null;
     }
 }

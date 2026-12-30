@@ -1,14 +1,15 @@
-// UnitRenderable.java
 package col.v1;
 
 import com.jme3.math.Vector3f;
 import com.jme3.scene.*;
 import jme3tools.optimize.GeometryBatchFactory;
 import lombok.RequiredArgsConstructor;
+
 import java.util.Objects;
 
 @RequiredArgsConstructor
 public class UnitRenderer implements ObjectRenderer {
+
     private final TerrainSampler sampler;
     private final NifModelSpawner spawner;
 
@@ -26,7 +27,6 @@ public class UnitRenderer implements ObjectRenderer {
 
     private Spatial spawnUnit(Plot.UnitInfo unit, int x, int y) {
         Vector3f pos = sampler.centerPos(x, y, 0.2f).add(1.5f, 0, 1.5f);
-        MapItemType type = MapItemType.fromString(unit.type());
-        return spawner.spawn(type == MapItemType.UNKNOWN ? MapItemType.UNIT_DEFAULT : type, pos);
+        return spawner.spawn(UnitType.fromIdOrDefault(unit.type()), pos);
     }
 }

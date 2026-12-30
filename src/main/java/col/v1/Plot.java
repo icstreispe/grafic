@@ -4,21 +4,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Plot {
-    public int x;
-    public int y;
+    public int x, y;
     public PlotType plotType = PlotType.LAND;
-    public String terrainType = "TERRAIN_OCEAN";
-    public String featureType = null;
-    public String bonusType = null;
-    public String europeType = null;
-    public String improvementType = null;
-    public String routeType = null;
-    public boolean isNOfRiver = false;
-    public boolean isWOfRiver = false;
-
-    public CityInfo city = null;
+    public TerrainType terrain = TerrainType.TERRAIN_OCEAN;
+    public FeatureType feature = FeatureType.NONE;
+    public int featureVariety = 0;
+    public BonusType bonus = BonusType.NONE;
+    public ImprovementType improvement = ImprovementType.NONE;
+    public RouteType route = RouteType.NONE;
+    public EuropeType europe = EuropeType.NONE;
+    public boolean isNOfRiver, isWOfRiver;
+    public int riverNSDirection = -1, riverWEDirection = -1;
+    public CityInfo city;
     public final List<UnitInfo> units = new ArrayList<>();
 
-    public record CityInfo(String name, int owner, int population) {}
-    public record UnitInfo(String type, int owner) {}
+    public record CityInfo(int owner, String name, int population) {}
+    public record UnitInfo(int owner, String type) {}
 }

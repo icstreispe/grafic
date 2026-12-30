@@ -1,114 +1,211 @@
 package col.v1;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.util.ArrayList;
+import col.v1.Plot.CityInfo;
+import col.v1.Plot.UnitInfo;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
 
 public class WbsMapParser {
 
-    public static class MapData {
-        public final int width;
-        public final int height;
-        public final Plot[][] grid;
+    private static final Set<String> IGNORED_PLOT_KEYS = Set.of(
+        "TeamReveal", "ScriptData", "Landmark", "StartingPlot", "RiverCrossingCount"
+    );
 
-        public MapData(int width, int height, Plot[][] grid) {
-            this.width = width;
-            this.height = height;
-            this.grid = grid;
-        }
-    }
+    private static final Set<String> IGNORED_UNIT_KEYS = Set.of(
+            "UnitName", "LeaderUnitType", "Damage", "Level", "Experience",
+            "PromotionType", "FacingDirection", "Sleep", "Fortify", "Patrol",
+            "RouteTo", "Profession", "ProfessionType", "YieldStored", "YieldType",
+            "UnitAIType", "IsImmobile", "CommandType"
+    );
+    private static final Set<String> IGNORED_CITY_KEYS = Set.of(
+            "BuildingType", "CitizenType", "CitizenProfession", "YieldStored",
+            "Culture", "ScriptData", "ProductionUnit", "ProductionBuilding",
+            "ProductionProcess", "PopConscript", "EverOwned", "LandWorked",
+            "HurryType", "RebelSentiment", "CityDefense"
+    );
+
+    private static final Map<String, BiConsumer<Plot, String>> PLOT_HANDLERS = Map.ofEntries(
+        Map.entry("PlotType", (p, v) -> p.plotType = PlotType.fromCode(Integer.parseInt(v))),
+        Map.entry("TerrainType", (p, v) -> p.terrain = TerrainType.fromId(v)),
+        Map.entry("FeatureType", (p, v) -> {
+            String[] parts = v.split(",");
+            p.feature = FeatureType.fromId(parts[0].trim());
+            if (parts.length > 1) {
+                String varPart = parts[1].trim();
+                if (!varPart.startsWith("FeatureVariety=")) {
+                    throw new IllegalStateException("Format necunoscut la FeatureType: " + v);
+                }
+                p.featureVariety = Integer.parseInt(extractVal(varPart));
+            }
+        }),
+        Map.entry("BonusType", (p, v) -> p.bonus = BonusType.fromId(v)),
+        Map.entry("ImprovementType", (p, v) -> p.improvement = ImprovementType.fromId(v)),
+        Map.entry("RouteType", (p, v) -> p.route = RouteType.fromId(v)),
+        Map.entry("EuropeType", (p, v) -> p.europe = EuropeType.fromId(v)),
+        Map.entry("RiverNSDirection", (p, v) -> p.riverNSDirection = Integer.parseInt(v)),
+        Map.entry("RiverWEDirection", (p, v) -> p.riverWEDirection = Integer.parseInt(v)),
+        Map.entry("UnitType", (p, v) -> {
+            String[] parts = v.split(",");
+            int owner = -1;
+            for (int i = 1; i < parts.length; i++) {
+                String kv = parts[i].trim();
+                if (kv.startsWith("UnitOwner=")) owner = Integer.parseInt(extractVal(kv));
+                else throw new IllegalStateException("Atribut necunoscut la UnitType: " + kv);
+            }
+            if (owner < 0) throw new IllegalStateException("UnitType fara UnitOwner: " + v);
+            p.units.add(new UnitInfo(owner, parts[0].trim()));
+        })
+    );
 
     public static MapData parse(String filePath) {
-        int width = 48, height = 72;
-        List<Plot> parsedPlots = new ArrayList<>();
+        try {
+            List<String> lines = Files.readAllLines(Path.of(filePath));
+            MapData data = parseHeader(lines);
+            parsePlots(lines, data);
+            System.out.println("WBSave parsat 100% strict: " + data.width + "x" + data.height);
+            return data;
+        } catch (IOException e) {
+            throw new RuntimeException("Nu s-a putut citi harta: " + filePath, e);
+        }
+    }
 
-        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
-            String line;
-            Plot current = null;
-            while ((line = br.readLine()) != null) {
-                line = line.trim();
-                if (line.startsWith("grid width=")) width = parseIntAfterEquals(line);
-                else if (line.startsWith("grid height=")) height = parseIntAfterEquals(line);
-                else if (line.equals("BeginPlot")) current = new Plot();
-                else if (line.equals("EndPlot") && current != null) {
-                    parsedPlots.add(current);
-                    current = null;
-                } else if (current != null) {
-                    parsePlotBlock(br, line, current);
+    private static MapData parseHeader(List<String> lines) {
+        int w = 0, h = 0;
+        for (String raw : lines) {
+            String line = raw.trim();
+            if (line.startsWith("grid width=")) w = Integer.parseInt(extractVal(line));
+            else if (line.startsWith("grid height=")) h = Integer.parseInt(extractVal(line));
+            else if (line.equals("BeginPlot")) break;
+        }
+        if (w <= 0 || h <= 0) throw new IllegalStateException("Dimensiuni harta invalide: " + w + "x" + h);
+        return new MapData(w, h);
+    }
+
+    private static void parsePlots(List<String> lines, MapData data) {
+        Plot current = null;
+        boolean inCity = false;
+        int cityOwner = -1, cityPop = 1;
+        String cityName = "";
+
+        boolean inUnit = false;
+        int unitOwner = -1;
+        String unitType = "";
+
+        for (int lineIdx = 0; lineIdx < lines.size(); lineIdx++) {
+            String line = lines.get(lineIdx).trim();
+            int lineNum = lineIdx + 1;
+            if (line.isEmpty()) continue;
+
+            if (line.equals("BeginPlot")) {
+                if (current != null) throw new IllegalStateException("BeginPlot imbricat la linia " + lineNum);
+                current = new Plot();
+            } else if (line.equals("EndPlot")) {
+                if (current == null || inCity || inUnit) throw new IllegalStateException("EndPlot invalid la linia " + lineNum);
+                data.setPlot(current.x, current.y, current);
+                current = null;
+            } else if (current != null) {
+                if (line.equals("BeginCity")) {
+                    inCity = true;
+                    cityOwner = -1;
+                    cityPop = 1;
+                    cityName = "";
+                } else if (line.equals("EndCity")) {
+                    if (!inCity) throw new IllegalStateException("EndCity fara BeginCity la linia " + lineNum);
+                    inCity = false;
+                    current.city = new CityInfo(cityOwner, cityName, cityPop);
+                } else if (line.equals("BeginUnit")) {
+                    inUnit = true;
+                    unitOwner = -1;
+                    unitType = "";
+                } else if (line.equals("EndUnit")) {
+                    if (!inUnit) throw new IllegalStateException("EndUnit fara BeginUnit la linia " + lineNum);
+                    inUnit = false;
+                    if (unitType.isEmpty() || unitOwner < 0) {
+                        throw new IllegalStateException("BeginUnit incomplet la linia " + lineNum);
+                    }
+                    current.units.add(new UnitInfo(unitOwner, unitType));
+                } else if (inCity) {
+                    parseCityLine(line, lineNum);
+                    if (line.startsWith("CityOwner=")) cityOwner = Integer.parseInt(extractVal(line));
+                    else if (line.startsWith("CityName=")) cityName = cleanCityName(extractVal(line));
+                    else if (line.startsWith("CityPopulation=")) cityPop = Integer.parseInt(extractVal(line));
+                } else if (inUnit) {
+                    if (line.startsWith("UnitType=")) {
+                        String[] parts = extractVal(line).split(",");
+                        unitType = parts[0].trim();
+                        for (int i = 1; i < parts.length; i++) {
+                            String kv = parts[i].trim();
+                            if (kv.startsWith("UnitOwner=")) unitOwner = Integer.parseInt(extractVal(kv));
+                            else throw new IllegalStateException("Atribut necunoscut la UnitType in BeginUnit la linia " + lineNum + ": " + kv);
+                        }
+                    } else if (line.startsWith("UnitOwner=")) {
+                        unitOwner = Integer.parseInt(extractVal(line));
+                    } else {
+                        int eq = line.indexOf('=');
+                        String key = eq > 0 ? line.substring(0, eq).trim() : line;
+                        if (!IGNORED_UNIT_KEYS.contains(key)) {
+                            throw new IllegalStateException("Camp necunoscut in BeginUnit la linia " + lineNum + ": " + line);
+                        }
+                    }
+                } else {
+                    parsePlotLine(line, lineNum, current);
                 }
             }
-        } catch (Exception e) {
-            e.printStackTrace();
         }
-        return buildMapData(width, height, parsedPlots);
     }
 
-    private static MapData buildMapData(int width, int height, List<Plot> parsedPlots) {
-        Plot[][] grid = new Plot[width][height];
-        for (Plot p : parsedPlots) {
-            if (p.x >= 0 && p.x < width && p.y >= 0 && p.y < height) {
-                grid[p.x][p.y] = p;
+    private static void parseCityLine(String line, int lineNum) {
+        int eq = line.indexOf('=');
+        String key = eq > 0 ? line.substring(0, eq).trim() : line;
+        if (!key.equals("CityOwner") && !key.equals("CityName") && !key.equals("CityPopulation")
+                && !IGNORED_CITY_KEYS.contains(key)
+                && !(key.startsWith("Player") && key.endsWith("Culture"))) {
+            throw new IllegalStateException("Camp necunoscut in BeginCity la linia " + lineNum + ": " + line);
+        }
+    }
+
+    private static void parsePlotLine(String line, int lineNum, Plot p) {
+        if (line.equals("isNOfRiver")) { p.isNOfRiver = true; return; }
+        if (line.equals("isWOfRiver")) { p.isWOfRiver = true; return; }
+
+        int eq = line.indexOf('=');
+        if (eq < 0) {
+            throw new IllegalStateException("Linie fara '=' neasteptata in BeginPlot la linia " + lineNum + ": " + line);
+        }
+
+        String key = line.substring(0, eq).trim();
+        String val = line.substring(eq + 1).trim();
+
+        if ("x".equals(key)) {
+            for (String part : line.split(",")) {
+                String kv = part.trim();
+                if (kv.startsWith("x=")) p.x = Integer.parseInt(extractVal(kv));
+                else if (kv.startsWith("y=")) p.y = Integer.parseInt(extractVal(kv));
+                else throw new IllegalStateException("Coordonata necunoscuta la linia " + lineNum + ": " + kv);
             }
+            return;
         }
-        System.out.println("WBSave parsat: " + width + "x" + height + " (" + parsedPlots.size() + " celule)");
-        return new MapData(width, height, grid);
-    }
 
-    private static void parsePlotBlock(BufferedReader br, String line, Plot plot) throws Exception {
-        if (line.equals("BeginCity")) {
-            plot.city = parseCityBlock(br);
-        } else if (line.equals("BeginUnit")) {
-            plot.units.add(parseUnitBlock(br));
-        } else {
-            parsePlotLine(line, plot);
+        if (IGNORED_PLOT_KEYS.contains(key)) return;
+
+        BiConsumer<Plot, String> handler = PLOT_HANDLERS.get(key);
+        if (handler == null) {
+            throw new IllegalStateException("Cheie necunoscuta in BeginPlot la linia " + lineNum + ": '" + key + "' (linie: " + line + ")");
         }
+        handler.accept(p, val);
     }
 
-    private static Plot.CityInfo parseCityBlock(BufferedReader br) throws Exception {
-        String name = "Colonie";
-        int owner = 0, pop = 1;
-        String line;
-        while ((line = br.readLine()) != null) {
-            line = line.trim();
-            if (line.equals("EndCity")) break;
-            if (line.startsWith("CityName=")) name = line.split("=")[1].trim();
-            else if (line.startsWith("CityOwner=")) owner = parseIntAfterEquals(line);
-            else if (line.startsWith("Population=")) pop = parseIntAfterEquals(line);
-        }
-        return new Plot.CityInfo(name, owner, pop);
+    private static String extractVal(String line) {
+        return line.substring(line.indexOf('=') + 1).trim();
     }
 
-    private static Plot.UnitInfo parseUnitBlock(BufferedReader br) throws Exception {
-        String type = "UNIT_UNKNOWN";
-        int owner = 0;
-        String line;
-        while ((line = br.readLine()) != null) {
-            line = line.trim();
-            if (line.equals("EndUnit")) break;
-            if (line.startsWith("UnitType=")) type = line.split("=")[1].split(",")[0].trim();
-            else if (line.startsWith("UnitOwner=")) owner = parseIntAfterEquals(line);
-        }
-        return new Plot.UnitInfo(type, owner);
-    }
-
-    private static void parsePlotLine(String line, Plot plot) {
-        if (line.startsWith("x=")) {
-            String[] parts = line.split(",");
-            plot.x = parseIntAfterEquals(parts[0]);
-            plot.y = parseIntAfterEquals(parts[1]);
-        } else if (line.startsWith("PlotType=")) plot.plotType = PlotType.fromId(parseIntAfterEquals(line));
-        else if (line.startsWith("TerrainType=")) plot.terrainType = line.split("=")[1].trim();
-        else if (line.startsWith("FeatureType=")) plot.featureType = line.split("=")[1].split(",")[0].trim();
-        else if (line.startsWith("BonusType=")) plot.bonusType = line.split("=")[1].trim();
-        else if (line.startsWith("EuropeType=")) plot.europeType = line.split("=")[1].trim();
-        else if (line.startsWith("ImprovementType=")) plot.improvementType = line.split("=")[1].trim();
-        else if (line.startsWith("RouteType=")) plot.routeType = line.split("=")[1].trim();
-        else if (line.startsWith("isNOfRiver")) plot.isNOfRiver = true;
-        else if (line.startsWith("isWOfRiver")) plot.isWOfRiver = true;
-    }
-
-    private static int parseIntAfterEquals(String part) {
-        return Integer.parseInt(part.split("=")[1].trim());
+    private static String cleanCityName(String raw) {
+        return raw.replace("TXT_KEY_CITY_NAME_", "").replace("_", " ").trim();
     }
 }

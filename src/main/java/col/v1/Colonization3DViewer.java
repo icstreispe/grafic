@@ -1,6 +1,7 @@
 package col.v1;
 
 import com.jme3.app.SimpleApplication;
+import com.jme3.asset.plugins.ClasspathLocator;
 import com.jme3.asset.plugins.FileLocator;
 import com.jme3.font.BitmapText;
 import com.jme3.input.KeyInput;
@@ -30,7 +31,7 @@ public class Colonization3DViewer extends SimpleApplication {
     public static final String ROOT_GAME = "D:/SteamLibrary/steamapps/common/Civilization IV Colonization";
     public static final List<String> roots = List.of(ART_ROOT_MOD, ART_ROOT_GAME);
 
-    private WbsMapParser.MapData mapData;
+    private MapData mapData;
     private MapMeshBuilder meshBuilder;
     private RtsCameraController cameraController;
     private NifModelSpawner spawner;
@@ -59,11 +60,12 @@ public class Colonization3DViewer extends SimpleApplication {
         viewPort.setBackgroundColor(new ColorRGBA(0.45f, 0.7f, 0.95f, 1.0f));
         cam.setFrustumFar(5000f);
 
+        ensureShaderFiles();
+        assetManager.registerLocator("shader_cache", FileLocator.class);
         assetManager.registerLocator(DDS_FOLDER, FileLocator.class);
         assetManager.registerLocator(ART_ROOT_MOD, FileLocator.class);
         assetManager.registerLocator(ART_ROOT_GAME, FileLocator.class);
         assetManager.registerLoader(CivNifLoader.class, "nif");
-
 
         spawner = new NifModelSpawner(assetManager, roots);
         setupLights();
@@ -120,12 +122,12 @@ public class Colonization3DViewer extends SimpleApplication {
 
     private void setupLights() {
         AmbientLight ambient = new AmbientLight();
-        ambient.setColor(ColorRGBA.White.mult(0.45f));
+        ambient.setColor(new ColorRGBA(0.65f, 0.65f, 0.62f, 1f));   //ColorRGBA.White.mult(0.85f));
         rootNode.addLight(ambient);
 
         DirectionalLight sun = new DirectionalLight();
         sun.setDirection(new Vector3f(-0.4f, -1f, -0.3f).normalizeLocal());
-        sun.setColor(ColorRGBA.White.mult(0.65f));
+        sun.setColor(new ColorRGBA(1.05f, 1.00f, 0.92f, 1f));//ColorRGBA.White.mult(0.95f));
         rootNode.addLight(sun);
     }
 
@@ -152,7 +154,7 @@ public class Colonization3DViewer extends SimpleApplication {
 
         if (hovered != null) {
             int x = (int) hovered.x, y = (int) hovered.y;
-            Plot p = mapData.grid[x][y];
+            Plot p = mapData.getPlot(x, y);
             if (p != null) {
                 hoverHighlight.setCullHint(Spatial.CullHint.Inherit);
                 meshBuilder.updateHoverHighlight(hoverHighlight, x, y);
@@ -166,15 +168,36 @@ public class Colonization3DViewer extends SimpleApplication {
 
     private String formatPlotInfo(Plot p) {
         StringBuilder sb = new StringBuilder();
-        sb.append(String.format("Plot [%d, %d] | %s (%s)", p.x, p.y, p.terrainType, p.plotType.label));
+        sb.append(String.format("Plot [%d, %d] | %s (%s)", p.x, p.y, p.terrain.name(), p.plotType.label));
         if (p.city != null) sb.append(String.format(" | Oras: %s (Pop %d)", p.city.name(), p.city.population()));
         if (!p.units.isEmpty()) sb.append(" | Unitati: ").append(p.units.size());
-        if (p.featureType != null) sb.append(" | ").append(p.featureType);
-        if (p.bonusType != null) sb.append(" | Resursa: ").append(p.bonusType);
-        if (p.improvementType != null) sb.append(" | ").append(p.improvementType);
-        if (p.routeType != null) sb.append(" | ").append(p.routeType);
-        if (p.europeType != null) sb.append(" | ").append(p.europeType);
+        if (p.feature != FeatureType.NONE) sb.append(" | ").append(p.feature.name());
+        if (p.bonus != BonusType.NONE) sb.append(" | Resursa: ").append(p.bonus.name());
+        if (p.improvement != ImprovementType.NONE) sb.append(" | ").append(p.improvement.name());
+        if (p.route != RouteType.NONE) sb.append(" | ").append(p.route.name());
+        if (p.europe != EuropeType.NONE) sb.append(" | ").append(p.europe.label);
         if (p.isNOfRiver || p.isWOfRiver) sb.append(" | Rau");
         return sb.toString();
     }
+
+    private void ensureShaderFiles() {
+//        try {
+//            java.nio.file.Path dir = java.nio.file.Path.of("shader_cache", "MatDefs");
+//            java.nio.file.Files.createDirectories(dir);
+//            java.nio.file.Files.writeString(dir.resolve("CivTerrain.j3md"), """
+//
+//                """);
+//            java.nio.file.Files.writeString(dir.resolve("CivTerrain.vert"), """
+//
+//                """);
+//            java.nio.file.Files.writeString(dir.resolve("CivTerrain.frag"), """
+//
+//                """);
+//        } catch (java.io.IOException e) {
+//            throw new RuntimeException(e);
+//        }
+    }
+
+
+
 }

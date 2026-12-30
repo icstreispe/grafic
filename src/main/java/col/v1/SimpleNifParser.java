@@ -219,7 +219,9 @@ public class SimpleNifParser {
                 while (startIdx > 0 && isValidFileNameChar(raw.charAt(startIdx - 1))) {
                     startIdx--;
                 }
+
                 String path = raw.substring(startIdx, endIdx);
+                if (path.contains("shadow") || path.contains("gloss") || path.contains("env")) continue;
                 int slash = Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\'));
                 return slash >= 0 ? path.substring(slash + 1) : path;
             }

@@ -16,13 +16,13 @@ public class MapMeshBuilder {
     private final TerrainSampler sampler;
     private final List<ObjectRenderer> renderables;
 
-    public MapMeshBuilder(AssetManager assetManager, WbsMapParser.MapData mapData, NifModelSpawner spawner) {
+    public MapMeshBuilder(AssetManager assetManager, MapData mapData, NifModelSpawner spawner) {
         this.assetManager = assetManager;
         this.sampler = new TerrainSampler(mapData);
         this.renderables = List.of(
             new TerrainRenderer(assetManager, sampler, spawner),
             new WaterRenderer(assetManager, sampler),
-            new InfrastructureRenderer(assetManager, sampler),
+            new InfrastructureRenderer(assetManager, sampler, spawner),
             new ImprovementRenderer(sampler, spawner),
             new FeatureRenderer(sampler, spawner),
             new BonusRenderer(sampler, spawner),

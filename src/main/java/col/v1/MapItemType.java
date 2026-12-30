@@ -7,22 +7,29 @@ import static col.v1.Colonization3DViewer.GREEN;
 public enum MapItemType {
 
     // --- TERENURI (texturile reale *DETAIL.dds din Art/Terrain/Textures + culorile lor naturale) ---
-    TERRAIN_OCEAN(new ColorRGBA(0.08f, 0.36f, 0.72f, 1f), "OceanDETAIL.dds"),
-    TERRAIN_HIGH_SEAS(new ColorRGBA(0.05f, 0.25f, 0.56f, 1f), "OceanDETAIL.dds"),
-    TERRAIN_COAST(new ColorRGBA(0.18f, 0.58f, 0.82f, 1f), "CoastDETAIL.dds"),
-    TERRAIN_SHALLOW_COAST(new ColorRGBA(0.28f, 0.74f, 0.86f, 1f), "Shallow_Coast_Detail.dds"),
+    TERRAIN_OCEAN(new ColorRGBA(0.06f, 0.20f, 0.42f, 1f), "OceanDETAIL.dds"),
+    TERRAIN_HIGH_SEAS(new ColorRGBA(0.04f, 0.14f, 0.32f, 1f), "OceanDETAIL.dds"),
+    TERRAIN_COAST(new ColorRGBA(0.14f, 0.76f, 0.88f, 1f), "CoastDETAIL.dds"),
+    TERRAIN_SHALLOW_COAST(new ColorRGBA(0.24f, 0.88f, 0.92f, 1f), "Shallow_Coast_Detail.dds"),
+    TERRAIN_GRASS(new ColorRGBA(0.28f, 0.52f, 0.14f, 1f), "GrassDETAIL.dds"),
+    TERRAIN_PRAIRIE(new ColorRGBA(0.56f, 0.58f, 0.20f, 1f), "prairiedetail.dds"),
+    TERRAIN_PLAINS(new ColorRGBA(0.72f, 0.60f, 0.24f, 1f), "PlainsDETAIL.dds"),
+    TERRAIN_PLAINS_FERTILE(new ColorRGBA(0.52f, 0.58f, 0.20f, 1f), "PlainsDETAIL.dds"),
+    TERRAIN_SAVANNAH(new ColorRGBA(0.68f, 0.60f, 0.22f, 1f), "savannahdetail.dds"),
+    TERRAIN_SAVANNAH_LIGHT(new ColorRGBA(0.76f, 0.66f, 0.28f, 1f), "Savannah_light_DETAIL.dds"),
+    TERRAIN_SHRUBLAND(new ColorRGBA(0.60f, 0.54f, 0.26f, 1f), "Shrubland_Detail.dds"),
+    TERRAIN_ROCK_STEPPES(new ColorRGBA(0.58f, 0.50f, 0.34f, 1f), "Rock_Steppes_Detail.dds"),
+    TERRAIN_DESERT(new ColorRGBA(0.88f, 0.74f, 0.42f, 1f), "DesertDETAIL.dds"),
+    TERRAIN_HILL(new ColorRGBA(0.54f, 0.48f, 0.28f, 1f), "hilldetail.dds"),
+    TERRAIN_PEAK(new ColorRGBA(0.78f, 0.78f, 0.80f, 1f), "PeakDETAIL.dds"),
+
+    NONE(ColorRGBA.White, null),
+//    TERRAIN_SALT_FLATS(new ColorRGBA(0.88f, 0.86f, 0.80f, 1f), "DesertDETAIL.dds"),
+//    TERRAIN_WETLANDS(new ColorRGBA(0.32f, 0.46f, 0.24f, 1f), "marshdetail.dds"),
+
     TERRAIN_LAKE(new ColorRGBA(0.16f, 0.54f, 0.78f, 1f), "Lake_Detail.dds"),
     TERRAIN_ICE_LAKE(new ColorRGBA(0.75f, 0.90f, 0.98f, 1f), "IceLakeDETAIL.dds"),
     TERRAIN_LARGE_RIVER(new ColorRGBA(0.16f, 0.54f, 0.78f, 1f), "LargeRiverDETAIL.dds"),
-    TERRAIN_GRASS(new ColorRGBA(0.36f, 0.46f, 0.20f, 1f), "GrassDETAIL.dds"),
-    TERRAIN_PRAIRIE(new ColorRGBA(0.46f, 0.50f, 0.22f, 1f), "prairiedetail.dds"),
-    TERRAIN_PLAINS(new ColorRGBA(0.60f, 0.52f, 0.26f, 1f), "PlainsDETAIL.dds"),
-    TERRAIN_PLAINS_FERTILE(new ColorRGBA(0.48f, 0.52f, 0.24f, 1f), "PlainsDETAIL.dds"),
-    TERRAIN_SAVANNAH(new ColorRGBA(0.52f, 0.52f, 0.24f, 1f), "savannahdetail.dds"),
-    TERRAIN_SAVANNAH_LIGHT(new ColorRGBA(0.58f, 0.56f, 0.28f, 1f), "Savannah_light_DETAIL.dds"),
-    TERRAIN_SHRUBLAND(new ColorRGBA(0.48f, 0.46f, 0.28f, 1f), "Shrubland_Detail.dds"),
-    TERRAIN_ROCK_STEPPES(new ColorRGBA(0.48f, 0.44f, 0.38f, 1f), "Rock_Steppes_Detail.dds"),
-    TERRAIN_DESERT(new ColorRGBA(0.84f, 0.70f, 0.42f, 1f), "DesertDETAIL.dds"),
     TERRAIN_MARSH(new ColorRGBA(0.28f, 0.42f, 0.28f, 1f), "marshdetail.dds"),
     TERRAIN_WETLAND(new ColorRGBA(0.28f, 0.42f, 0.28f, 1f), "wetlandsdetail1.dds"),
     TERRAIN_TAIGA(new ColorRGBA(0.32f, 0.42f, 0.30f, 1f), "TundraDETAIL.dds"),
@@ -30,8 +37,6 @@ public enum MapItemType {
     TERRAIN_PERMAFROST(new ColorRGBA(0.76f, 0.82f, 0.88f, 1f), "frostdetail.dds"),
     TERRAIN_SNOW(new ColorRGBA(0.92f, 0.96f, 1.0f, 1f), "IceDETAIL.dds"),
     TERRAIN_ICE(new ColorRGBA(0.92f, 0.96f, 1.0f, 1f), "IceDETAIL.dds"),
-    TERRAIN_HILL(new ColorRGBA(0.48f, 0.44f, 0.34f, 1f), "hilldetail.dds"),
-    TERRAIN_PEAK(new ColorRGBA(0.54f, 0.52f, 0.50f, 1f), "PeakDETAIL.dds"),
 
 
 //    TERRAIN_OCEAN(new ColorRGBA(0.08f, 0.34f, 0.68f, 1f), "OceanDETAIL.dds"),
@@ -300,7 +305,8 @@ public enum MapItemType {
     BONUS_OASIS(ColorRGBA.Cyan,           "terrain/resources/oase/oase.nif",                       0.045f, -90f),
     BONUS_WATERHOLE(ColorRGBA.Cyan,       "terrain/resources/Waterhole/oase.nif",                   0.045f, -90f),
     // --- FALLBACK UNIVERSAL ---
-    UNKNOWN(new ColorRGBA(0.8f, 0.2f, 0.8f, 1f));
+    UNKNOWN(new ColorRGBA(0.8f, 0.2f, 0.8f, 1f)),
+    ;
 
 
     public final ColorRGBA color;
@@ -337,4 +343,9 @@ public enum MapItemType {
             return UNKNOWN;
         }
     }
+
+    public boolean isValid() {
+        return this != NONE;
+    }
+
 }

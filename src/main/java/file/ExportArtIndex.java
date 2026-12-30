@@ -1,4 +1,4 @@
-package col.v1;
+package file;
 
 import java.nio.file.*;
 import java.util.*;
@@ -7,8 +7,8 @@ import java.util.stream.Stream;
 public class ExportArtIndex {
     public static void main(String[] args) throws Exception {
         String[] roots = {
-            "D:/SteamLibrary/steamapps/common/Civilization IV Colonization/Mods/WeThePeople/Assets",
-            "D:/SteamLibrary/steamapps/common/Civilization IV Colonization/Assets"
+//            "D:/SteamLibrary/steamapps/common/Civilization IV Colonization/Mods/WeThePeople/Assets",
+//            "D:/SteamLibrary/steamapps/common/Civilization IV Colonization/Assets"
         };
         Set<String> allFiles = new TreeSet<>();
         for (String r : roots) {

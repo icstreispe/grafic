@@ -1,20 +1,28 @@
 package col.v1;
 
-import lombok.RequiredArgsConstructor;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
-@RequiredArgsConstructor
 public enum PlotType {
-    PEAK(0, "Munte", 26f),
-    HILLS(1, "Deal", 11f),
-    LAND(2, "Campie", 3f),
-    OCEAN(3, "Apa", 0f);
+    PEAK(0, "Munte"),
+    HILLS(1, "Deal"),
+    LAND(2, "Campie"),
+    OCEAN(3, "Ocean");
 
-    public final int id;
+    private static final Map<Integer, PlotType> BY_CODE = Arrays.stream(values())
+        .collect(Collectors.toUnmodifiableMap(t -> t.code, Function.identity()));
+
+    public final int code;
     public final String label;
-    public final float elevation;
 
-    public static PlotType fromId(int id) {
-        for (PlotType pt : values()) if (pt.id == id) return pt;
-        return LAND;
+    PlotType(int code, String label) {
+        this.code = code;
+        this.label = label;
+    }
+
+    public static PlotType fromCode(int code) {
+        return BY_CODE.getOrDefault(code, LAND);
     }
 }
