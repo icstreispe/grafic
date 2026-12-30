@@ -1,0 +1,27 @@
+MaterialDef CivTerrain {
+    MaterialParameters {
+        Texture2D AlphaMap
+        Texture2D AlphaMap_1
+        Texture2D DiffuseMap
+        Texture2D DiffuseMap_1
+        Texture2D DiffuseMap_2
+        Texture2D DiffuseMap_3
+        Texture2D DiffuseMap_4
+        Texture2D DiffuseMap_5
+        Texture2D DiffuseMap_6
+        Texture2D DiffuseMap_7
+        Texture2D DetailLand
+        Texture2D DetailWater
+        Texture2D DetailPeak
+        Float TileScale
+        Float DetailScale
+    }
+    Technique {
+        VertexShader GLSL150 : MatDefs/CivTerrain.vert
+        FragmentShader GLSL150 : MatDefs/CivTerrain.frag
+        WorldParameters {
+            WorldViewProjectionMatrix
+            NormalMatrix
+        }
+    }
+}
